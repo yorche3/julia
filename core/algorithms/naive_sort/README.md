@@ -14,6 +14,7 @@ Los tres algoritmos elementales de ordenamiento ($O(n^2)$) — **Selection Sort*
 | [`src/NaiveSort.jl`](src/NaiveSort.jl) | Único archivo fuente: las 3 funciones del contrato, exportadas. |
 | [`test/naive_sort_tests.jl`](test/naive_sort_tests.jl) | Suite de la especificación: 3 algoritmos × 8 casos. |
 | [`test/run_tests.jl`](test/run_tests.jl) | Punto de entrada que carga el módulo y ejecuta la suite. |
+| [`test/runtests.jl`](test/runtests.jl) | Adaptador requerido por `Pkg.test()` que incluye el runner del proyecto. |
 
 **Estructura de directorios esperada:**
 
@@ -24,7 +25,8 @@ naive_sort/
 │   └── NaiveSort.jl           # Único archivo: 3 funciones, sin helpers
 ├── test/
 │   ├── naive_sort_tests.jl    # 3 algoritmos × 8 casos
-│   └── run_tests.jl           # Punto de entrada de las pruebas
+│   ├── run_tests.jl           # Punto de entrada de glot
+│   └── runtests.jl            # Adaptador para Pkg.test()
 └── README.md                  # Este archivo
 ```
 
@@ -201,7 +203,7 @@ selection_sort should sort an unsorted array: Test Failed at .../naive_sort_test
 |----------------|----------------|--------|
 | `src/naive_sort.ext` | `src/NaiveSort.jl` | `src/` coincide; el archivo se nombra en `PascalCase` igual que el módulo, como `Numbers.jl` en `numbers/`. |
 | `test/naive_sort_test.ext` | `test/naive_sort_tests.jl` | La convención de `numbers/` para las suites es el sufijo `_tests.jl` (`recursive_tests.jl`). |
-| `test/run_tests.ext` | `test/run_tests.jl` | El nombre coincide exactamente; es también el fichero que `Pkg.test()` busca por convención. |
+| `test/run_tests.ext` | `test/run_tests.jl` | Es el punto de entrada directo usado por glot; Julia `Pkg.test()` busca `test/runtests.jl`, que incluye este runner. |
 
 **ES:** Este proyecto también está implementado en otros lenguajes. Explora el repositorio principal para consultar las demás versiones.
 
