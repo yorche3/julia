@@ -11,7 +11,7 @@ Usa `Project.toml` como manifiesto de paquete, **Pkg** como gestor de paquetes y
 | Módulo | Descripción |
 |--------|-------------|
 | [`core/foundations/`](core/foundations/) | **Fase 0 — Fundamentos**: `helloworld`, `hellouser`, `calculator`, `numbers` |
-| [`core/algorithms/`](core/algorithms/) | **Fase 1 — Algoritmos Puros**: `naive_sort`, `data_structures_basics`, `data_structures_advanced` |
+| [`core/algorithms/`](core/algorithms/) | **Fase 1 — Algoritmos Puros**: `naive_sort`, `data_structures_basics`, `data_structures_advanced`, `efficient_sort` |
 
 ---
 
@@ -44,6 +44,10 @@ julia --project=. test/run_tests.jl
 
 # Data Structures Advanced Tests
 cd core/algorithms/data_structures_advanced
+julia --project=. test/run_tests.jl
+
+# Efficient Sort Tests
+cd core/algorithms/efficient_sort
 julia --project=. test/run_tests.jl
 ```
 
